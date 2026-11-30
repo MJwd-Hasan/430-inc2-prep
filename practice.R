@@ -168,3 +168,17 @@ quantile(param.boot.results, c(0.025, 0.975))
 
 
 # End of Bootstrap here
+
+
+
+
+
+
+
+
+
+### canonical correlation analysis
+library(ggplot2)
+library(GGally)
+library(CCA)
+library(CCP

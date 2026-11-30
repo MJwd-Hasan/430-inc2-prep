@@ -14,6 +14,11 @@ library(e1071)
 library(tidyverse)
 library(ISLR2)
 library(boot)
+
+library(ggplot2)
+library(GGally)
+library(CCA)
+library(CCP)
 ```
 
 ## Machine-2
@@ -304,4 +309,16 @@ cat("Standard Deviation of parameter bootstrap for mean 10 and standard deviatio
 
 
 quantile(param.boot.results, c(0.025, 0.975))
+```
+
+## Canonical Correlation Analysis
+
+```{r}
+###  Libraries to be used ###
+#library(ggplot2)
+#library(GGally)
+#library(CCA)
+#library(CCP
+
+
 ```
