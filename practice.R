@@ -92,3 +92,79 @@ results <- rbind(
 )
 
 results
+
+
+# library(boot)
+
+set.seed(42)
+# function to caulculate the Alpha
+alpha.fn <- function(data, i){
+  X <- data$X[i]
+  Y <- data$Y[i]
+  
+  (var(X) - cov(X, Y)) / (var(X) + var(Y) - 2 * cov(X, Y))
+}
+
+n <- nrow(Portfolio)
+
+alpha.fn(Portfolio, 1:n)
+
+
+# Alpha using single bootstrap sample
+boot.sample1 <- sample(n, n, replace = T)
+alpha.fn(Portfolio, boot.sample1)
+
+
+# 1000 bootstrap sampling
+boot.results1 <- boot(Portfolio, alpha.fn, R = 1000)
+boot.results1
+
+cat("Mean boot results", mean(boot.results1$t), "\n")
+boot.ci(boot.out = boot.results1, conf  = 0.95, type = 'perc')
+
+
+
+
+set.seed(42)
+
+boot.fn <- function(data, size){
+  coef(lm(mpg~horsepower, data = data, subset = size))
+}
+
+n <- nrow(Auto)
+
+boot.fn(Auto, 1:n)
+
+# Now sample as you desire
+boot.sample1 <- sample(n, n, replace = T)
+boot.fn(Auto, boot.sample1)
+# Generating 1000 bootstrap and results
+boot.results2 <- boot(Auto, boot.fn, R = 1000)
+boot.results2
+
+boot.ci(boot.out = boot.results2, conf = 0.95, type = "perc")
+
+mean(boot.results2$t)
+
+set.seed(42)
+
+x <- rnorm(100, mean=10, sd = 2)
+
+mu.hat <- mean(x)
+sigma.hat <- sd(x)
+n <- length(x)
+
+param.boot.fn <- function() {
+  x.star <- rnorm(n, mean = mu.hat, sd = sigma.hat)
+  mean(x.star)
+}
+
+param.boot.results <- replicate(1000, param.boot.fn())
+cat("Mean of parameter bootstrap for mean 10 and standard deviation 2 is:",mean(param.boot.results), "\n")
+cat("Standard Deviation of parameter bootstrap for mean 10 and standard deviation 2 is:", sd(param.boot.results), "\n")
+
+
+quantile(param.boot.results, c(0.025, 0.975))
+
+
+# End of Bootstrap here
