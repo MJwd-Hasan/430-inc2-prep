@@ -181,4 +181,55 @@ quantile(param.boot.results, c(0.025, 0.975))
 library(ggplot2)
 library(GGally)
 library(CCA)
-library(CCP
+library(CCP)
+
+
+###  Libraries to be used ###
+#library(ggplot2)
+#library(GGally)
+#library(CCA)
+#library(CCP
+
+data <- read.csv("mmreg.csv")
+colnames(data) <- c("control", "concept", "motivation", "read", "write", "science", "female")
+
+
+psych <- data[, 1:3]
+acad <- data[, 4:8]
+
+ggpairs(psych)
+matcor(psych, acad)
+
+
+cc1 <- cc(psych, acad)
+
+# canonical correaltions
+cc1$cor
+
+
+# raw canonical correlation
+cc1[3:4]
+
+
+# canonical loadings
+cc2 <- comput(psych, acad, cc1)
+
+# display loadings
+cc2[3:6]
+
+rho <- cc1$cor
+
+n <- dim(psych)[1]
+p <- length(psych)
+q <- length(acad)
+
+p.asym(rho, n, p, q, tstat = "Wilks")
+p.asym(rho, n, p, q, tstat = "Hotelling")
+p.asym(rho, n, p, q, tstat = "Pillai")
+
+
+s1 <- diag(sqrt(diag(cov(psych))))
+s1 %*% cc1$xcoef
+
+s2 <- diag(sqrt(diag(cov(acad))))
+s2 %*% cc1$ycoef
